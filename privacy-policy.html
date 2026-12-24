@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>개인정보처리방침 — EV 충전 기록</title>
+  <title>개인정보처리방침 - EV 충전 기록</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -12,6 +12,8 @@
       line-height: 1.8;
       color: #1a1a1a;
       background: #f9f9f9;
+      word-break: keep-all;
+      overflow-wrap: break-word;
     }
     .wrap {
       max-width: 780px;
@@ -22,20 +24,21 @@
     header {
       border-left: 4px solid #00C853;
       padding-left: 16px;
-      margin-bottom: 40px;
+      margin-bottom: 32px;
     }
-    header h1 { font-size: 24px; font-weight: 700; color: #00C853; }
-    header p  { font-size: 14px; color: #666; margin-top: 6px; }
+    header h1 { font-size: 24px; font-weight: 700; color: #00803A; }
+    header p  { font-size: 14px; color: #595959; margin-top: 6px; }
     h2 {
       font-size: 18px;
       font-weight: 700;
-      margin: 36px 0 12px;
+      margin: 40px 0 12px;
       padding-bottom: 6px;
       border-bottom: 1px solid #e5e5e5;
     }
     p   { margin-bottom: 12px; }
     ul  { padding-left: 20px; margin-bottom: 12px; }
     li  { margin-bottom: 6px; }
+    a   { color: #00803A; }
     table {
       width: 100%;
       border-collapse: collapse;
@@ -48,26 +51,43 @@
       text-align: left;
       vertical-align: top;
     }
-    th { background: #f4f4f4; font-weight: 600; }
+    thead th { background: #f4f4f4; font-weight: 600; }
+    tbody th { font-weight: 600; width: 27%; }
     .highlight {
       background: #f0fdf4;
       border-left: 3px solid #00C853;
-      padding: 14px 18px;
+      padding: 16px 18px 10px;
       border-radius: 4px;
       margin: 16px 0;
       font-size: 15px;
     }
-    a { color: #00C853; }
+    .highlight strong.title { display: block; margin-bottom: 6px; }
+    .card {
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      padding: 16px 18px 6px;
+      margin: 16px 0;
+      font-size: 15px;
+    }
+    .card h3 { font-size: 16px; font-weight: 700; margin-bottom: 10px; }
+    .card h3 span { font-size: 13px; font-weight: 400; color: #595959; margin-left: 6px; }
+    dl { display: grid; grid-template-columns: 116px 1fr; gap: 8px 14px; margin-bottom: 10px; }
+    dt { font-weight: 600; color: #444; }
+    dd ul { margin-bottom: 0; }
     footer {
       margin-top: 60px;
       font-size: 13px;
-      color: #999;
+      color: #6b6b6b;
       border-top: 1px solid #eee;
       padding-top: 20px;
     }
     @media (max-width: 600px) {
       .wrap { padding: 24px 16px 60px; }
-      table { font-size: 13px; }
+      table { font-size: 14px; }
+      th, td { padding: 9px 10px; }
+      dl { grid-template-columns: 1fr; gap: 0; }
+      dd { margin-bottom: 10px; }
+      .card h3 span { display: block; margin-left: 0; }
     }
   </style>
 </head>
@@ -76,139 +96,272 @@
 
   <header>
     <h1>개인정보처리방침</h1>
-    <p>앱명: EV 충전 기록 &nbsp;|&nbsp; 패키지: com.jinifly.ev_charging_tracker<br>
-       시행일: 2026년 6월 1일 &nbsp;|&nbsp; 최종 수정: 2026년 6월 1일</p>
+    <p>앱: EV 충전 기록 (com.jinifly.ev_charging_tracker)<br>
+       개발자: JiniFly<br>
+       시행일: 2026년 12월 24일</p>
   </header>
 
   <div class="highlight">
-    EV 충전 기록(이하 "앱")은 사용자의 개인정보를 소중히 여깁니다.<br>
-    앱은 별도 서버를 운영하지 않으며, 모든 충전 기록은 <strong>기기 내에만</strong> 저장됩니다.
+    <strong class="title">한눈에 보기</strong>
+    <ul>
+      <li>회원가입이 없고, 개발자가 운영하는 서버도 없습니다. 충전 기록은 <strong>사용자의 휴대폰</strong>에 저장됩니다.</li>
+      <li>사진 속 글자는 휴대폰 안에서 인식합니다. 사진은 개발자나 Google로 보내지 않습니다.</li>
+      <li>Google 로그인을 하면 충전 기록이 사용자의 Google Drive에 자동으로 백업됩니다. 자동 백업은 앱 설정에서 끌 수 있습니다.</li>
+      <li>광고, 이용 통계, 오류 보고에 필요한 기기 정보와 앱 사용 정보는 Google로 보냅니다. 이용 통계에는 충전 사업자 이름과 기록 건수가 들어갑니다.</li>
+    </ul>
   </div>
 
   <!-- 1 -->
-  <h2>1. 수집하는 정보 및 목적</h2>
+  <h2 id="local">1. 휴대폰에 저장하는 정보</h2>
   <table>
     <thead>
-      <tr><th>구분</th><th>수집 정보</th><th>목적</th><th>처리 주체</th></tr>
+      <tr><th scope="col">정보</th><th scope="col">들어가는 내용</th><th scope="col">쓰는 곳</th></tr>
     </thead>
     <tbody>
       <tr>
-        <td>충전 기록</td>
-        <td>날짜, 충전소명, 충전량(kWh), 금액, 사업자명</td>
-        <td>앱 기능 제공 (기기 내 로컬 저장)</td>
-        <td>앱 자체 (서버 전송 없음)</td>
+        <th scope="row">충전 기록</th>
+        <td>날짜, 충전 사업자, 충전 방식, 충전량, 단가, 결제금액, 충전 시간, 충전 출력, 주행거리, 메모(충전소 이름 등)</td>
+        <td>기록 보기, 통계 계산</td>
       </tr>
       <tr>
-        <td>Google Drive 백업</td>
-        <td>Drive 파일 생성·읽기 권한<br>(백업 파일만 접근)</td>
-        <td>사용자 요청 시 충전 기록 백업·복원</td>
-        <td>Google LLC</td>
+        <th scope="row">앱 설정</th>
+        <td>충전 사업자 목록과 단가, 절감액 비교 기준, 월 예산, 화면 테마, 백업과 알림 설정</td>
+        <td>앱 기능 제공</td>
       </tr>
       <tr>
-        <td>광고 (AdMob)</td>
-        <td>광고 식별자(GAID), 기기 정보, IP 주소</td>
-        <td>맞춤형 배너 광고 노출</td>
-        <td>Google LLC (AdMob)</td>
-      </tr>
-      <tr>
-        <td>앱 사용 통계</td>
-        <td>화면 조회, 버튼 클릭 등 익명 이벤트</td>
-        <td>앱 품질 개선 (Firebase Analytics)</td>
-        <td>Google LLC (Firebase)</td>
-      </tr>
-      <tr>
-        <td>OCR (카메라)</td>
-        <td>사용자가 직접 촬영한 충전 영수증 이미지</td>
-        <td>영수증 텍스트 자동 인식 후 즉시 삭제</td>
-        <td>Google ML Kit (기기 내 처리)</td>
+        <th scope="row">사진과 공유받은 글</th>
+        <td>사용자가 촬영하거나 고른 사진, 다른 앱에서 공유한 알림톡, 문자, 영수증</td>
+        <td>충전 내역과 주행거리 자동 입력</td>
       </tr>
     </tbody>
   </table>
+  <ul>
+    <li>개발자는 휴대폰에 저장된 기록을 열어 볼 수 없습니다. 이 가운데 Google로 보내는 정보는 <a href="#google">2번</a>에 적었습니다.</li>
+    <li>글자 인식에 쓴 사진 파일은 인식이 끝난 뒤에도 앱의 임시 폴더에 남을 수 있습니다. 휴대폰이 저장 공간을 정리하거나, 사용자가 캐시를 지우거나 앱을 제거하면 삭제됩니다.</li>
+    <li>휴대폰에서 Google 백업을 켜 두었다면, Android가 충전 기록과 앱 설정을 사용자의 Google 계정에 함께 백업할 수 있습니다. 원하지 않으면 휴대폰의 백업 설정에서 끌 수 있습니다.</li>
+  </ul>
 
   <!-- 2 -->
-  <h2>2. 개인정보의 보관 및 파기</h2>
-  <ul>
-    <li>충전 기록: 사용자가 직접 삭제하거나 앱을 제거할 때까지 기기 내 보관</li>
-    <li>Google Drive 백업 파일: 사용자가 Drive에서 직접 삭제하기 전까지 보관</li>
-    <li>OCR 이미지: 텍스트 인식 완료 즉시 삭제 (서버 전송 없음)</li>
-    <li>광고·분석 데이터: Google의 데이터 보존 정책에 따름</li>
-  </ul>
+  <h2 id="google">2. Google로 보내는 정보</h2>
+  <p>앱은 백업, 광고, 이용 통계, 오류 보고, 글자 인식에 Google 서비스를 씁니다. 정보는 암호화해서 보냅니다.</p>
+
+  <section class="card">
+    <h3>Google Drive 백업 <span>Google 로그인을 한 경우에만</span></h3>
+    <dl>
+      <dt>보내는 정보</dt>
+      <dd>충전 기록과 앱 설정이 담긴 백업 파일</dd>
+      <dt>앱이 받는 정보</dt>
+      <dd>Google 계정의 이메일 주소, 이름, 프로필 사진. 로그인한 계정을 확인하고 Drive에 연결하는 데에만 씁니다. 광고에 쓰거나 다른 곳에 넘기지 않습니다.</dd>
+      <dt>목적</dt>
+      <dd>기록 백업과 복원</dd>
+      <dt>보내는 때</dt>
+      <dd>사용자가 백업을 누를 때 보냅니다. 자동 백업이 켜져 있으면 기록이 바뀐 뒤 앱을 열거나 나갈 때 하루 한 번까지 보냅니다. 자동 백업은 처음부터 켜져 있습니다.</dd>
+      <dt>보관 기간</dt>
+      <dd>사용자 Drive의 'EV충전기록' 폴더에 최근 3개를 보관합니다. 더 오래된 파일은 휴지통으로 옮기며, Google Drive가 30일 뒤 삭제합니다.</dd>
+      <dt>막는 방법</dt>
+      <dd>앱 설정의 '백업 및 복원'에서 '자동 백업'을 끄거나 'Google 로그아웃'을 누릅니다.</dd>
+    </dl>
+  </section>
+
+  <section class="card">
+    <h3>광고 <span>Google AdMob</span></h3>
+    <dl>
+      <dt>보내는 정보</dt>
+      <dd>광고 ID 등 기기와 계정의 식별자, IP 주소(대략적인 위치를 추정하는 데 쓰일 수 있음), 앱을 실행하고 광고를 누른 기록, 앱의 성능과 오류 정보</dd>
+      <dt>목적</dt>
+      <dd>맞춤형 광고 표시, 광고 성과 측정, 부정 이용 방지</dd>
+      <dt>보관 기간</dt>
+      <dd>Google의 <a href="https://policies.google.com/technologies/retention?hl=ko" target="_blank" rel="noopener">데이터 보관 정책</a>에 따릅니다.</dd>
+      <dt>막는 방법</dt>
+      <dd>휴대폰 설정의 '개인 정보 보호 &gt; 광고'에서 광고 ID를 삭제합니다. 메뉴 이름은 휴대폰마다 다를 수 있습니다. 삭제해도 맞춤형이 아닌 광고는 계속 나옵니다.</dd>
+    </dl>
+  </section>
+
+  <section class="card">
+    <h3>이용 통계 <span>Firebase Analytics (Google Analytics)</span></h3>
+    <dl>
+      <dt>보내는 정보</dt>
+      <dd>
+        <ul>
+          <li>설치 식별자(앱을 설치할 때 만들어지는 번호), 광고 ID, IP 주소로 추정한 대략적인 위치, 휴대폰 모델, 운영체제, 언어, 앱 버전, 앱을 설치한 경로</li>
+          <li>열어 본 화면, 사용한 기능과 성공 여부</li>
+          <li>충전 사업자 이름, 기록 건수, 아파트 충전과 주행거리 입력을 쓰는지 여부</li>
+        </ul>
+      </dd>
+      <dt>보내지 않는 정보</dt>
+      <dd>결제금액, 단가, 충전량, 주행거리 숫자, 메모, 사진</dd>
+      <dt>목적</dt>
+      <dd>자주 쓰는 기능과 새로 지원할 충전 사업자를 파악해 앱 개선</dd>
+      <dt>보관 기간</dt>
+      <dd>마지막으로 앱을 쓴 날부터 최대 14개월입니다. 개인을 구분하지 않는 합산 통계는 더 오래 남을 수 있습니다.</dd>
+      <dt>막는 방법</dt>
+      <dd>앱 안에 이용 통계만 끄는 기능은 아직 없습니다. 원하지 않으면 앱을 제거해 주세요.</dd>
+      <dt>주의할 점</dt>
+      <dd>사용자가 직접 추가하거나 바꾼 충전 사업자 이름도 보냅니다. 이 칸에는 사람 이름이나 집 주소를 적지 말아 주세요.</dd>
+    </dl>
+  </section>
+
+  <section class="card">
+    <h3>오류 보고 <span>Firebase Crashlytics</span></h3>
+    <dl>
+      <dt>보내는 정보</dt>
+      <dd>오류 내용과 발생 시각, 설치 식별자, 휴대폰 모델, 운영체제, 앱 버전. 오류 문구에 입력한 값의 일부가 들어갈 수 있습니다.</dd>
+      <dt>목적</dt>
+      <dd>앱이 멈추는 원인을 찾아 수정</dd>
+      <dt>보관 기간</dt>
+      <dd>90일이 지나면 Google이 삭제를 시작합니다.</dd>
+      <dt>막는 방법</dt>
+      <dd>앱 안에 오류 보고만 끄는 기능은 아직 없습니다. 원하지 않으면 앱을 제거해 주세요.</dd>
+    </dl>
+  </section>
+
+  <section class="card">
+    <h3>글자 인식 진단 <span>Google ML Kit</span></h3>
+    <dl>
+      <dt>보내는 정보</dt>
+      <dd>휴대폰 모델, 운영체제, 앱 버전, 설치 식별자, 인식 속도와 오류 정보. 사진과 인식한 글자는 보내지 않습니다.</dd>
+      <dt>목적</dt>
+      <dd>글자 인식 기능의 진단과 개선</dd>
+      <dt>보관 기간</dt>
+      <dd>Google의 <a href="https://policies.google.com/technologies/retention?hl=ko" target="_blank" rel="noopener">데이터 보관 정책</a>에 따릅니다.</dd>
+      <dt>막는 방법</dt>
+      <dd>사진 인식 대신 직접 입력할 수 있습니다.</dd>
+    </dl>
+  </section>
+
+  <p>Google이 이 정보를 쓰는 방법은 <a href="https://policies.google.com/technologies/partner-sites?hl=ko" target="_blank" rel="noopener">앱에서 받은 정보를 사용하는 방법</a>과
+  <a href="https://policies.google.com/privacy?hl=ko" target="_blank" rel="noopener">Google 개인정보처리방침</a>에서 볼 수 있습니다.</p>
 
   <!-- 3 -->
-  <h2>3. 제3자 제공 및 위탁</h2>
-  <p>앱은 수집된 정보를 아래 제3자에게 위탁하여 서비스를 제공합니다.</p>
-  <table>
-    <thead>
-      <tr><th>수탁자</th><th>위탁 내용</th><th>개인정보처리방침</th></tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>Google LLC</td>
-        <td>Drive 백업, 광고(AdMob), 분석(Firebase), ML Kit OCR</td>
-        <td><a href="https://policies.google.com/privacy" target="_blank">Google 개인정보처리방침</a></td>
-      </tr>
-    </tbody>
-  </table>
-  <p>위 경우 외에는 사용자의 동의 없이 개인정보를 제3자에게 제공하지 않습니다.</p>
+  <h2 id="mail">3. 문의 메일로 받는 정보</h2>
+  <p>문의 메일을 보내면 이메일 주소, 문의 내용, 앱 버전, 첨부한 화면을 받습니다. 답변하고 알림톡 인식을 개선하는 데 쓰며, 답변을 마친 날부터 1년 안에 메일함과 휴지통에서 지웁니다. 첨부하는 화면에서 결제수단과 개인정보는 가려 주세요.</p>
 
   <!-- 4 -->
-  <h2>4. 사용자 권리</h2>
-  <ul>
-    <li><strong>기록 삭제</strong>: 앱 내 '삭제' 기능 또는 앱 제거로 모든 로컬 데이터 삭제</li>
-    <li><strong>Drive 백업 삭제</strong>: Google Drive에서 직접 백업 파일 삭제</li>
-    <li><strong>광고 개인화 거부</strong>: 기기 설정 → Google → 광고 → 광고 개인화 선택 해제</li>
-    <li><strong>Google 계정 연결 해제</strong>: 앱 설정에서 Google 로그아웃</li>
-  </ul>
-
-  <!-- 5 -->
-  <h2>5. 앱 권한 안내</h2>
+  <h2 id="delete">4. 지우는 방법</h2>
   <table>
     <thead>
-      <tr><th>권한</th><th>사용 목적</th><th>필수 여부</th></tr>
+      <tr><th scope="col">지울 것</th><th scope="col">방법</th></tr>
     </thead>
     <tbody>
       <tr>
-        <td>인터넷 (INTERNET)</td>
-        <td>광고 로드, Google Drive 연동, Firebase 분석</td>
-        <td>필수</td>
+        <th scope="row">충전 기록 하나</th>
+        <td>기록 목록에서 밀어서 삭제합니다. 이미 만든 백업 파일에는 남아 있습니다.</td>
       </tr>
       <tr>
-        <td>Google Drive (OAuth 2.0)</td>
-        <td>백업 파일 생성·읽기 (사용자 요청 시에만)</td>
-        <td>선택</td>
+        <th scope="row">휴대폰의 모든 기록</th>
+        <td>휴대폰 설정의 앱 정보에서 이 앱의 저장공간 데이터를 삭제하거나, 앱을 제거합니다.</td>
       </tr>
       <tr>
-        <td>카메라</td>
-        <td>영수증 OCR 촬영 (사용자 요청 시에만)</td>
-        <td>선택</td>
+        <th scope="row">임시 폴더의 사진</th>
+        <td>휴대폰 설정의 앱 정보에서 이 앱의 캐시를 삭제합니다.</td>
       </tr>
       <tr>
-        <td>스토리지 읽기</td>
-        <td>갤러리 이미지 OCR, 로컬 백업 파일 선택</td>
-        <td>선택</td>
+        <th scope="row">Drive 백업 파일</th>
+        <td>Google Drive에서 'EV충전기록' 폴더를 삭제하고 휴지통을 비웁니다.</td>
+      </tr>
+      <tr>
+        <th scope="row">파일로 저장한 백업</th>
+        <td>저장하거나 공유한 곳에서 직접 삭제합니다.</td>
+      </tr>
+      <tr>
+        <th scope="row">Google 계정 연결</th>
+        <td><a href="https://myaccount.google.com/connections" target="_blank" rel="noopener">Google 계정의 연결 관리</a>에서 이 앱의 연결을 삭제합니다.</td>
+      </tr>
+      <tr>
+        <th scope="row">문의 메일</th>
+        <td><a href="#contact">9번</a>의 이메일로 삭제를 요청합니다.</td>
       </tr>
     </tbody>
   </table>
 
+  <!-- 5 -->
+  <h2 id="transfer">5. 처리 위탁과 국외 이전</h2>
+  <p>앱은 아래와 같이 Google에 정보 처리를 맡기며, 이 정보는 해외에 있는 Google 서버로 갑니다.</p>
+  <table>
+    <tbody>
+      <tr><th scope="row">받는 곳</th><td>Google LLC (문의: googlekrsupport@google.com)</td></tr>
+      <tr><th scope="row">맡긴 일</th><td>Google Drive 백업, 광고, 이용 통계, 오류 보고, 글자 인식 진단</td></tr>
+      <tr><th scope="row">이전되는 나라</th><td>미국 등 Google 데이터 센터가 있는 나라</td></tr>
+      <tr><th scope="row">때와 방법</th><td>앱을 실행하거나 해당 기능을 쓸 때 인터넷으로 보냅니다.</td></tr>
+      <tr><th scope="row">항목, 목적, 보관 기간, 막는 방법</th><td><a href="#google">2번</a>에 적은 내용과 같습니다.</td></tr>
+      <tr><th scope="row">막으면 달라지는 점</th><td>로그아웃하면 Google Drive 백업을 쓸 수 없습니다. 광고 ID를 삭제해도 앱의 모든 기능을 쓸 수 있습니다.</td></tr>
+      <tr><th scope="row">근거</th><td>「개인정보 보호법」 제28조의8 제1항 제3호</td></tr>
+    </tbody>
+  </table>
+  <p>이 밖에는 개인정보를 판매하거나 다른 곳에 제공하지 않습니다. 법에 따라 제출해야 하는 경우는 예외입니다.</p>
+
   <!-- 6 -->
-  <h2>6. 아동 개인정보 보호</h2>
-  <p>앱은 만 14세 미만 아동을 대상으로 하지 않으며, 의도적으로 아동의 개인정보를 수집하지 않습니다.</p>
-
-  <!-- 7 -->
-  <h2>7. 방침 변경 안내</h2>
-  <p>개인정보처리방침이 변경될 경우 앱 업데이트 또는 이 페이지를 통해 공지합니다.
-  중요한 변경은 앱 내 팝업으로 별도 안내합니다.</p>
-
-  <!-- 8 -->
-  <h2>8. 문의</h2>
-  <p>개인정보 관련 문의는 아래로 연락해 주세요.</p>
+  <h2 id="security">6. 안전하게 지키는 방법</h2>
   <ul>
-    <li>이메일: <a href="mailto:phj6275@gmail.com">phj6275@gmail.com</a></li>
-    <li>앱 패키지: com.jinifly.ev_charging_tracker</li>
+    <li>충전 기록은 다른 앱이 열 수 없는 앱 전용 공간에 저장합니다.</li>
+    <li>Google로 보내는 정보는 암호화해서 보냅니다.</li>
+    <li>Google Drive에서는 이 앱이 만든 파일에만 접근합니다.</li>
+    <li>파일로 내보낸 백업(JSON, CSV)은 암호화되지 않습니다. 저장할 곳과 공유할 상대를 확인해 주세요.</li>
   </ul>
 
+  <!-- 7 -->
+  <h2 id="permission">7. 앱 권한</h2>
+  <table>
+    <thead>
+      <tr><th scope="col">권한</th><th scope="col">쓰는 곳</th><th scope="col">구분</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">인터넷, 네트워크 상태</th><td>광고, Google Drive 백업, 이용 통계, 오류 보고</td><td>필수</td></tr>
+      <tr><th scope="row">카메라</th><td>충전기 화면과 차량의 주행거리 화면 촬영</td><td>선택</td></tr>
+      <tr><th scope="row">알림</th><td>매월 1일 월간 리포트 알림</td><td>선택</td></tr>
+      <tr><th scope="row">광고 ID</th><td>광고, 이용 통계</td><td>휴대폰 설정에서 삭제 가능</td></tr>
+      <tr><th scope="row">재부팅 후 실행, 진동, 절전 해제</th><td>예약한 알림 유지 등</td><td>자동 허용</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li>선택 권한은 허용하지 않아도 됩니다. 해당 기능을 뺀 나머지 기능은 그대로 쓸 수 있고, 휴대폰 설정에서 언제든 바꿀 수 있습니다.</li>
+    <li>앱 정보에 마이크와 저장소 권한이 보일 수 있습니다. 앱에 포함된 카메라와 파일 기능에 딸린 권한이며, 앱은 이 권한을 요청하거나 쓰지 않습니다.</li>
+  </ul>
+
+  <!-- 8 -->
+  <h2 id="rights">8. 이용자의 권리</h2>
+  <ul>
+    <li>이용자와 법정대리인은 언제든 개인정보의 열람, 수정, 삭제, 처리 정지를 요구할 수 있습니다.</li>
+    <li>휴대폰에 저장된 기록은 앱에서 직접 보고, 고치고, 지울 수 있습니다.</li>
+    <li>문의 메일처럼 개발자가 가진 정보는 <a href="#contact">9번</a>의 이메일로 요청해 주세요. 요청을 받은 날부터 10일 안에 처리 결과를 알려 드립니다.</li>
+    <li>이용 통계와 오류 보고는 이름이나 이메일 주소와 연결되지 않아, 개발자가 누구의 정보인지 찾을 수 없습니다. 보관 기간이 지나면 삭제됩니다.</li>
+    <li>이 앱은 만 14세 미만 아동을 대상으로 하지 않으며, 아동의 개인정보를 일부러 수집하지 않습니다.</li>
+  </ul>
+
+  <!-- 9 -->
+  <h2 id="contact">9. 개인정보 보호책임자와 문의</h2>
+  <ul>
+    <li>개인정보 보호책임자: JiniFly 개발자</li>
+    <li>이메일: <a href="mailto:phj6275@gmail.com">phj6275@gmail.com</a></li>
+  </ul>
+  <p>개인정보 침해에 관한 상담이나 분쟁 조정이 필요하면 아래 기관에 문의할 수 있습니다.</p>
+  <ul>
+    <li><a href="https://privacy.kisa.or.kr" target="_blank" rel="noopener">개인정보침해 신고센터</a>: 국번 없이 118</li>
+    <li><a href="https://www.kopico.go.kr" target="_blank" rel="noopener">개인정보 분쟁조정위원회</a>: 1833-6972</li>
+  </ul>
+
+  <!-- 10 -->
+  <h2 id="history">10. 방침이 바뀔 때</h2>
+  <p>방침이 바뀌면 이 페이지에 바뀐 내용과 시행일을 알립니다.</p>
+  <table>
+    <thead>
+      <tr><th scope="col">시행일</th><th scope="col">바뀐 내용</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">2026년 12월 24일</th>
+        <td>실제 앱 동작에 맞게 내용을 추가하고 바로잡았습니다. 이용 통계에 들어가는 충전 사업자 이름과 기록 건수, 오류 보고, Google Drive 자동 백업과 계정 정보, 글자 인식에 쓴 사진의 임시 보관, 알림 권한, 국외 이전에 관한 내용입니다.</td>
+      </tr>
+      <tr>
+        <th scope="row">2026년 6월 1일</th>
+        <td>첫 방침 시행</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>이전 방침은 <a href="https://github.com/jinifly6275/ev-charging-privacy/commits/main/index.html" target="_blank" rel="noopener">변경 기록</a>에서 볼 수 있습니다.</p>
+
   <footer>
-    © 2026 jinifly. 본 방침은 대한민국 「개인정보 보호법」에 따라 작성되었습니다.
+    © 2026 JiniFly. 이 방침은 대한민국 「개인정보 보호법」에 따라 작성했습니다.
   </footer>
 
 </div>
